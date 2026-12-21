@@ -288,6 +288,21 @@ initial equation
   assert(not (not fraType.present and frac > 0), "In " + getInstanceName() +
     ": You may have intended to model a frame since the parameter 'frac' is larger than zero. However, no frame type is configured such that no frame will be modelled. This may be a mistake. Set frac=0 to avoid this warning if this is intentional.",
     level=AssertionLevel.warning);
+
+  //Check if geometry of a window inside a wall fits that wall
+  if IDEAS.Utilities.Math.Functions.isAngle(incInt, IDEAS.Types.Tilt.Wall) then
+
+    assert(hRelSurfBot_a >= 0,
+      "In " + getInstanceName() + ": the bottom of the window (hRelSurfBot_a="
+      + String(hRelSurfBot_a) + " m) lies below the floor of the zone. Lower hWin or raise hRelSurfBot_a.",
+      level=AssertionLevel.warning);
+
+    assert(hRelSurfBot_a + hVertical <= hzone_a,
+      "In " + getInstanceName() + ": the top of the window (" + String(hRelSurfBot_a + hVertical)
+      + " m) lies above the ceiling of the zone (hzone=" + String(hzone_a) + " m). Lower hWin or hRelSurfBot_a.",
+      level=AssertionLevel.warning);
+  end if;
+
 equation
   if sim.interZonalAirFlowType == IDEAS.BoundaryConditions.Types.InterZonalAirFlow.None then
     shaType.m_flow = 0;
